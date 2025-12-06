@@ -449,15 +449,23 @@ const App = () => {
         { opacity: 1, y: 0, duration: 1, ease: 'power4.out' },
         '-=0.1'
       )
+
       .fromTo(
         '#hero-sub',
         { opacity: 0, y: 30 },
         { opacity: 1, y: 0, duration: 0.8, ease: 'power4.out' },
         '-=0.4'
+      )
+
+      .fromTo(
+        '#hero-cta',
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' },
+        '-=0.3'
       );
 
     tl.eventCallback('onComplete', () => {
-      gsap.set(['#hero-badge', '#hero-heading', '#hero-sub'], {
+      gsap.set(['#hero-badge', '#hero-heading', '#hero-sub', '#hero-cta'], {
         opacity: 1,
         clearProps: 'transform',
       });
@@ -689,7 +697,10 @@ const App = () => {
             modern web interactions.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
+          <div
+            id="hero-cta"
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4 opacity-0"
+          >
             <a
               href="#projects"
               className="group relative px-8 py-3 bg-white text-black font-medium rounded-full hover:bg-cyan-50 text-sm transition-all overflow-hidden"
@@ -704,6 +715,7 @@ const App = () => {
               Contact Me
             </a>
           </div>
+
         </div>
 
         <div className="absolute bottom-10 left-0 w-full px-10 flex justify-between items-end text-slate-600 text-xs tracking-wider uppercase">
@@ -996,358 +1008,358 @@ const App = () => {
 
       {/* About Section */}
       <section id="about" className="overflow-hidden pt-32 pr-6 pb-32 pl-6">
-  <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-    {/* Code-style card (left) */}
-    <div className="order-2 lg:order-1 relative">
-      <div className="relative w-full aspect-square max-w-md mx-auto">
-        <div className="absolute inset-0 bg-gradient-to-tr from-cyan-500/10 to-blue-500/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full glass-card p-6 rounded-xl border border-white/10 z-10">
-          <div className="flex gap-2 mb-4">
-            <div className="w-3 h-3 rounded-full bg-red-500/50"></div>
-            <div className="w-3 h-3 rounded-full bg-yellow-500/50"></div>
-            <div className="w-3 h-3 rounded-full bg-green-500/50"></div>
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+          {/* Code-style card (left) */}
+          <div className="order-2 lg:order-1 relative">
+            <div className="relative w-full aspect-square max-w-md mx-auto">
+              <div className="absolute inset-0 bg-gradient-to-tr from-cyan-500/10 to-blue-500/10 rounded-full blur-3xl animate-pulse"></div>
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full glass-card p-6 rounded-xl border border-white/10 z-10">
+                <div className="flex gap-2 mb-4">
+                  <div className="w-3 h-3 rounded-full bg-red-500/50"></div>
+                  <div className="w-3 h-3 rounded-full bg-yellow-500/50"></div>
+                  <div className="w-3 h-3 rounded-full bg-green-500/50"></div>
+                </div>
+                <div className="space-y-2 font-mono text-xs">
+                  <div className="flex">
+                    <span className="text-purple-400 w-8">01</span>
+                    <span className="text-pink-400">const</span>
+                    <span className="text-blue-300 ml-2">developer</span>
+                    <span className="text-white ml-2">=</span>
+                    <span className="text-white ml-2">{'{'}</span>
+                  </div>
+                  <div className="flex pl-8">
+                    <span className="text-purple-400 w-8">02</span>
+                    <span className="text-slate-400">name:</span>
+                    <span className="text-green-300 ml-2">
+                      {' '}
+                      'Karthik Sridhar'
+                    </span>
+                    ,
+                  </div>
+                  <div className="flex pl-8">
+                    <span className="text-purple-400 w-8">03</span>
+                    <span className="text-slate-400">focus:</span>
+                    <span className="text-green-300 ml-2">'MERN Stack'</span>,
+                  </div>
+                  <div className="flex pl-8">
+                    <span className="text-purple-400 w-8">04</span>
+                    <span className="text-slate-400">passion:</span>
+                    <span className="text-green-300 ml-2">'Clean UI'</span>
+                  </div>
+                  <div className="flex">
+                    <span className="text-purple-400 w-8">05</span>
+                    <span className="text-white">{"};"}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div className="space-y-2 font-mono text-xs">
-            <div className="flex">
-              <span className="text-purple-400 w-8">01</span>
-              <span className="text-pink-400">const</span>
-              <span className="text-blue-300 ml-2">developer</span>
-              <span className="text-white ml-2">=</span>
-              <span className="text-white ml-2">{'{'}</span>
+
+          {/* Text content (right) */}
+          <div className="order-1 lg:order-2">
+            <h2 className="text-4xl font-medium text-white tracking-tight mb-8">
+              About The Developer
+            </h2>
+
+            <div className="space-y-6 text-lg text-slate-400 font-light leading-relaxed">
+              <p>
+                I&apos;m a MERN Stack Developer with
+                3 years of hands-on experience delivering secure, scalable features
+                for Department of Post projects including IPPB e-Passbook, RICT and
+                ECMS. I bring concepts to life through meticulous design and clean
+                code, focusing on responsive, user-centric experiences that align with
+                both client goals and real user needs. My work blends clean UI,
+                structured backend logic and real-world problem solving—from OTP and
+                session management to dashboards and API integrations. I&apos;m
+                dedicated to crafting interfaces that are visually polished yet
+                intuitively functional, using modern React ecosystems and web
+                technologies to build solutions that are reliable, scalable and easy
+                to use. By integrating user feedback and data into my process, I
+                continuously refine what I build so that each project not only works
+                well in production, but genuinely makes life easier for end users.
+              </p>
             </div>
-            <div className="flex pl-8">
-              <span className="text-purple-400 w-8">02</span>
-              <span className="text-slate-400">name:</span>
-              <span className="text-green-300 ml-2">
-                {' '}
-                'Karthik Sridhar'
-              </span>
-              ,
+
+            {/* Download CV button */}
+            <div className="mt-8 flex flex-wrap gap-4">
+              <a
+                href={ResumePDF}
+                download
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 text-sm font-medium text-white shadow-lg shadow-cyan-500/30 hover:shadow-cyan-400/50 hover:scale-[1.02] transition-transform transition-shadow duration-300"
+              >
+                <span>Download CV</span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-4 h-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={1.8}
+                >
+                  <path d="M12 3v14" />
+                  <path d="m7 12 5 5 5-5" />
+                  <path d="M5 19h14" />
+                </svg>
+              </a>
             </div>
-            <div className="flex pl-8">
-              <span className="text-purple-400 w-8">03</span>
-              <span className="text-slate-400">focus:</span>
-              <span className="text-green-300 ml-2">'MERN Stack'</span>,
-            </div>
-            <div className="flex pl-8">
-              <span className="text-purple-400 w-8">04</span>
-              <span className="text-slate-400">passion:</span>
-              <span className="text-green-300 ml-2">'Clean UI'</span>
-            </div>
-            <div className="flex">
-              <span className="text-purple-400 w-8">05</span>
-              <span className="text-white">{"};"}</span>
+
+            {/* Stats */}
+            <div className="mt-10 grid grid-cols-2 gap-6 border-t border-white/5 pt-8">
+              <div>
+                <span className="block text-4xl font-semibold text-white mb-1">
+                  3+
+                </span>
+                <span className="text-sm text-slate-500 uppercase tracking-wider">
+                  Years Exp
+                </span>
+              </div>
+              <div>
+                <span className="block text-4xl font-semibold text-white mb-1">
+                  10+
+                </span>
+                <span className="text-sm text-slate-500 uppercase tracking-wider">
+                  Projects
+                </span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </div>
-
-    {/* Text content (right) */}
-    <div className="order-1 lg:order-2">
-      <h2 className="text-4xl font-medium text-white tracking-tight mb-8">
-        About The Developer
-      </h2>
-
-      <div className="space-y-6 text-lg text-slate-400 font-light leading-relaxed">
-        <p>
-          I&apos;m a MERN Stack Developer with
-          3 years of hands-on experience delivering secure, scalable features
-          for Department of Post projects including IPPB e-Passbook, RICT and
-          ECMS. I bring concepts to life through meticulous design and clean
-          code, focusing on responsive, user-centric experiences that align with
-          both client goals and real user needs. My work blends clean UI,
-          structured backend logic and real-world problem solving—from OTP and
-          session management to dashboards and API integrations. I&apos;m
-          dedicated to crafting interfaces that are visually polished yet
-          intuitively functional, using modern React ecosystems and web
-          technologies to build solutions that are reliable, scalable and easy
-          to use. By integrating user feedback and data into my process, I
-          continuously refine what I build so that each project not only works
-          well in production, but genuinely makes life easier for end users.
-        </p>
-      </div>
-
-      {/* Download CV button */}
-      <div className="mt-8 flex flex-wrap gap-4">
-        <a
-          href={ResumePDF}
-          download
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 text-sm font-medium text-white shadow-lg shadow-cyan-500/30 hover:shadow-cyan-400/50 hover:scale-[1.02] transition-transform transition-shadow duration-300"
-        >
-          <span>Download CV</span>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="w-4 h-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={1.8}
-          >
-            <path d="M12 3v14" />
-            <path d="m7 12 5 5 5-5" />
-            <path d="M5 19h14" />
-          </svg>
-        </a>
-      </div>
-
-      {/* Stats */}
-      <div className="mt-10 grid grid-cols-2 gap-6 border-t border-white/5 pt-8">
-        <div>
-          <span className="block text-4xl font-semibold text-white mb-1">
-            3+
-          </span>
-          <span className="text-sm text-slate-500 uppercase tracking-wider">
-            Years Exp
-          </span>
-        </div>
-        <div>
-          <span className="block text-4xl font-semibold text-white mb-1">
-            10+
-          </span>
-          <span className="text-sm text-slate-500 uppercase tracking-wider">
-            Projects
-          </span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+      </section>
 
 
       {/* Skills Section */}
       <section className="overflow-hidden pt-32 pb-32 relative" id="skills">
-  <div className="absolute inset-0 bg-gradient-to-b from-[#020617]/70 via-transparent to-[#020617]/70 z-10 pointer-events-none"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-[#020617]/70 via-transparent to-[#020617]/70 z-10 pointer-events-none"></div>
 
-  <div className="flex flex-col min-h-[60vh] max-w-7xl z-20 mr-auto ml-auto pr-6 pl-6 relative items-center justify-center">
-    {/* Heading */}
-    <div className="text-center mb-20 relative">
-      <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/5 border border-white/10 text-slate-300 text-sm font-medium mb-8 backdrop-blur-md hover:bg-white/10 transition-colors cursor-default shadow-lg shadow-black/20">
-        <span>🤝</span> What I Bring to the Table
-      </div>
-      <h2 className="text-5xl md:text-6xl font-semibold text-white tracking-tighter drop-shadow-2xl">
-        How I Can Contribute &amp;{" "}
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-400">
-          My Key Skills
-        </span>
-      </h2>
-    </div>
-
-    {/* Skill cards */}
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
-      {/* FRONTEND */}
-      <div className="group relative flex flex-col items-center justify-between p-8 min-h-[340px] rounded-[50px] bg-[#0b101b]/60 border border-white/5 backdrop-blur-sm hover:bg-[#0b101b]/80 hover:border-cyan-500/30 transition-all duration-500 hover:-translate-y-2 overflow-hidden shadow-xl">
-        <div className="absolute inset-0 bg-gradient-to-b from-cyan-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
-        {/* big icon */}
-        <div className="relative z-10 w-24 h-24 mb-6 flex items-center justify-center text-cyan-300 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-12 filter drop-shadow-[0_0_15px_rgba(34,211,238,0.3)]">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="w-full h-full"
-          >
-            <circle cx="12" cy="12" r="1"></circle>
-            <path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path>
-            <path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path>
-          </svg>
-        </div>
-
-        {/* title */}
-        <div className="relative z-10 text-center">
-          <h3 className="text-white font-semibold text-lg tracking-wide">
-            Frontend
-          </h3>
-          <p className="text-slate-400 text-sm font-medium mt-1">
-            React · Angular · HTML · CSS · JavaScript · TypeScript
-          </p>
-        </div>
-
-        {/* logos */}
-        <div className="relative z-10 mt-6 flex flex-wrap justify-center gap-3">
-          {[ 
-            { src: ReactLogo, alt: 'React' },
-            { src: AngularLogo, alt: 'Angular' },
-            { src: HtmlLogo, alt: 'HTML' },
-            { src: CssLogo, alt: 'CSS' },
-            { src: JsLogo, alt: 'JavaScript' },
-            { src: TsLogo, alt: 'TypeScript' },
-          ].map((logo) => (
-            <div
-              key={logo.alt}
-              className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center"
-            >
-              <img
-                src={logo.src}
-                alt={logo.alt}
-                className="w-5 h-5 object-contain"
-              />
+        <div className="flex flex-col min-h-[60vh] max-w-7xl z-20 mr-auto ml-auto pr-6 pl-6 relative items-center justify-center">
+          {/* Heading */}
+          <div className="text-center mb-20 relative">
+            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/5 border border-white/10 text-slate-300 text-sm font-medium mb-8 backdrop-blur-md hover:bg-white/10 transition-colors cursor-default shadow-lg shadow-black/20">
+              <span>🤝</span> What I Bring to the Table
             </div>
-          ))}
-        </div>
-      </div>
+            <h2 className="text-5xl md:text-6xl font-semibold text-white tracking-tighter drop-shadow-2xl">
+              How I Can Contribute &amp;{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-400">
+                My Key Skills
+              </span>
+            </h2>
+          </div>
 
-      {/* BACKEND */}
-      <div className="group relative flex flex-col items-center justify-between p-8 min-h-[340px] rounded-[50px] bg-[#0b101b]/60 border border-white/5 backdrop-blur-sm hover:bg-[#0b101b]/80 hover:border-emerald-500/30 transition-all duration-500 hover:-translate-y-2 overflow-hidden shadow-xl">
-        <div className="absolute inset-0 bg-gradient-to-b from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          {/* Skill cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
+            {/* FRONTEND */}
+            <div className="group relative flex flex-col items-center justify-between p-8 min-h-[340px] rounded-[50px] bg-[#0b101b]/60 border border-white/5 backdrop-blur-sm hover:bg-[#0b101b]/80 hover:border-cyan-500/30 transition-all duration-500 hover:-translate-y-2 overflow-hidden shadow-xl">
+              <div className="absolute inset-0 bg-gradient-to-b from-cyan-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
-        <div className="relative z-10 w-24 h-24 mb-6 flex items-center justify-center text-emerald-400 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6 filter drop-shadow-[0_0_15px_rgba(52,211,153,0.3)]">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="w-full h-full"
-          >
-            <rect x="3" y="4" width="18" height="7" rx="2"></rect>
-            <rect x="3" y="13" width="18" height="7" rx="2"></rect>
-            <path d="M7 9h.01"></path>
-            <path d="M7 18h.01"></path>
-          </svg>
-        </div>
+              {/* big icon */}
+              <div className="relative z-10 w-24 h-24 mb-6 flex items-center justify-center text-cyan-300 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-12 filter drop-shadow-[0_0_15px_rgba(34,211,238,0.3)]">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="w-full h-full"
+                >
+                  <circle cx="12" cy="12" r="1"></circle>
+                  <path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path>
+                  <path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path>
+                </svg>
+              </div>
 
-        <div className="relative z-10 text-center">
-          <h3 className="text-white font-semibold text-lg tracking-wide">
-            Backend &amp; APIs
-          </h3>
-          <p className="text-slate-400 text-sm font-medium mt-1">
-            Node.js · Express.js · Next.js · Java (basics)
-          </p>
-        </div>
+              {/* title */}
+              <div className="relative z-10 text-center">
+                <h3 className="text-white font-semibold text-lg tracking-wide">
+                  Frontend
+                </h3>
+                <p className="text-slate-400 text-sm font-medium mt-1">
+                  React · Angular · HTML · CSS · JavaScript · TypeScript
+                </p>
+              </div>
 
-        <div className="relative z-10 mt-6 flex flex-wrap justify-center gap-3">
-          {[
-            { src: NodeLogo, alt: 'Node.js' },
-            { src: ExpressLogo, alt: 'Express.js' },
-            { src: NextLogo, alt: 'Next.js' },
-            { src: JavaLogo, alt: 'Java' },
-          ].map((logo) => (
-            <div
-              key={logo.alt}
-              className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center"
-            >
-              <img
-                src={logo.src}
-                alt={logo.alt}
-                className="w-5 h-5 object-contain"
-              />
+              {/* logos */}
+              <div className="relative z-10 mt-6 flex flex-wrap justify-center gap-3">
+                {[
+                  { src: ReactLogo, alt: 'React' },
+                  { src: AngularLogo, alt: 'Angular' },
+                  { src: HtmlLogo, alt: 'HTML' },
+                  { src: CssLogo, alt: 'CSS' },
+                  { src: JsLogo, alt: 'JavaScript' },
+                  { src: TsLogo, alt: 'TypeScript' },
+                ].map((logo) => (
+                  <div
+                    key={logo.alt}
+                    className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center"
+                  >
+                    <img
+                      src={logo.src}
+                      alt={logo.alt}
+                      className="w-5 h-5 object-contain"
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
-          ))}
-        </div>
-      </div>
 
-      {/* DATABASES */}
-      <div className="group relative flex flex-col items-center justify-between p-8 min-h-[340px] rounded-[50px] bg-[#0b101b]/60 border border-white/5 backdrop-blur-sm hover:bg-[#0b101b]/80 hover:border-purple-400/30 transition-all duration-500 hover:-translate-y-2 overflow-hidden shadow-xl">
-        <div className="absolute inset-0 bg-gradient-to-b from-purple-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            {/* BACKEND */}
+            <div className="group relative flex flex-col items-center justify-between p-8 min-h-[340px] rounded-[50px] bg-[#0b101b]/60 border border-white/5 backdrop-blur-sm hover:bg-[#0b101b]/80 hover:border-emerald-500/30 transition-all duration-500 hover:-translate-y-2 overflow-hidden shadow-xl">
+              <div className="absolute inset-0 bg-gradient-to-b from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
-        <div className="relative z-10 w-24 h-24 mb-6 flex items-center justify-center text-slate-200 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-12 filter drop-shadow-[0_0_15px_rgba(255,255,255,0.2)]">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="w-full h-full"
-          >
-            <ellipse cx="12" cy="5" rx="7" ry="3"></ellipse>
-            <path d="M5 5v14c0 1.66 3.13 3 7 3s7-1.34 7-3V5"></path>
-            <path d="M5 12c0 1.66 3.13 3 7 3s7-1.34 7-3"></path>
-          </svg>
-        </div>
+              <div className="relative z-10 w-24 h-24 mb-6 flex items-center justify-center text-emerald-400 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6 filter drop-shadow-[0_0_15px_rgba(52,211,153,0.3)]">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="w-full h-full"
+                >
+                  <rect x="3" y="4" width="18" height="7" rx="2"></rect>
+                  <rect x="3" y="13" width="18" height="7" rx="2"></rect>
+                  <path d="M7 9h.01"></path>
+                  <path d="M7 18h.01"></path>
+                </svg>
+              </div>
 
-        <div className="relative z-10 text-center">
-          <h3 className="text-white font-semibold text-lg tracking-wide">
-            Databases
-          </h3>
-          <p className="text-slate-400 text-sm font-medium mt-1">
-            MongoDB · MySQL · Oracle DB
-          </p>
-        </div>
+              <div className="relative z-10 text-center">
+                <h3 className="text-white font-semibold text-lg tracking-wide">
+                  Backend &amp; APIs
+                </h3>
+                <p className="text-slate-400 text-sm font-medium mt-1">
+                  Node.js · Express.js · Next.js · Java (basics)
+                </p>
+              </div>
 
-        <div className="relative z-10 mt-6 flex flex-wrap justify-center gap-3">
-          {[
-            { src: MongoLogo, alt: 'MongoDB' },
-            { src: MysqlLogo, alt: 'MySQL' },
-            { src: OracleLogo, alt: 'Oracle DB' },
-          ].map((logo) => (
-            <div
-              key={logo.alt}
-              className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center"
-            >
-              <img
-                src={logo.src}
-                alt={logo.alt}
-                className="w-5 h-5 object-contain"
-              />
+              <div className="relative z-10 mt-6 flex flex-wrap justify-center gap-3">
+                {[
+                  { src: NodeLogo, alt: 'Node.js' },
+                  { src: ExpressLogo, alt: 'Express.js' },
+                  { src: NextLogo, alt: 'Next.js' },
+                  { src: JavaLogo, alt: 'Java' },
+                ].map((logo) => (
+                  <div
+                    key={logo.alt}
+                    className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center"
+                  >
+                    <img
+                      src={logo.src}
+                      alt={logo.alt}
+                      className="w-5 h-5 object-contain"
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
-          ))}
-        </div>
-      </div>
 
-      {/* TOOLS */}
-      <div className="group relative flex flex-col items-center justify-between p-8 min-h-[340px] rounded-[50px] bg-[#0b101b]/60 border border-white/5 backdrop-blur-sm hover:bg-[#0b101b]/80 hover:border-red-500/30 transition-all duration-500 hover:-translate-y-2 overflow-hidden shadow-xl">
-        <div className="absolute inset-0 bg-gradient-to-b from-red-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            {/* DATABASES */}
+            <div className="group relative flex flex-col items-center justify-between p-8 min-h-[340px] rounded-[50px] bg-[#0b101b]/60 border border-white/5 backdrop-blur-sm hover:bg-[#0b101b]/80 hover:border-purple-400/30 transition-all duration-500 hover:-translate-y-2 overflow-hidden shadow-xl">
+              <div className="absolute inset-0 bg-gradient-to-b from-purple-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
-        <div className="relative z-10 w-24 h-24 mb-6 flex items-center justify-center text-red-500 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-12 filter drop-shadow-[0_0_15px_rgba(239,68,68,0.3)]">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="w-full h-full"
-          >
-            <line x1="6" x2="6" y1="3" y2="15"></line>
-            <circle cx="18" cy="6" r="3"></circle>
-            <circle cx="6" cy="18" r="3"></circle>
-            <path d="M18 9a9 9 0 0 1-9 9"></path>
-          </svg>
-        </div>
+              <div className="relative z-10 w-24 h-24 mb-6 flex items-center justify-center text-slate-200 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-12 filter drop-shadow-[0_0_15px_rgba(255,255,255,0.2)]">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="w-full h-full"
+                >
+                  <ellipse cx="12" cy="5" rx="7" ry="3"></ellipse>
+                  <path d="M5 5v14c0 1.66 3.13 3 7 3s7-1.34 7-3V5"></path>
+                  <path d="M5 12c0 1.66 3.13 3 7 3s7-1.34 7-3"></path>
+                </svg>
+              </div>
 
-        <div className="relative z-10 text-center">
-          <h3 className="text-white font-semibold text-lg tracking-wide">
-            Tools &amp; Collaboration
-          </h3>
-          <p className="text-slate-400 text-sm font-medium mt-1">
-            Git · GitHub · Docker · Jira · Postman
-          </p>
-        </div>
+              <div className="relative z-10 text-center">
+                <h3 className="text-white font-semibold text-lg tracking-wide">
+                  Databases
+                </h3>
+                <p className="text-slate-400 text-sm font-medium mt-1">
+                  MongoDB · MySQL · Oracle DB
+                </p>
+              </div>
 
-        <div className="relative z-10 mt-6 flex flex-wrap justify-center gap-3">
-          {[
-            { src: GitLogo, alt: 'Git' },
-            { src: GithubLogo, alt: 'GitHub' },
-            { src: DockerLogo, alt: 'Docker' },
-            { src: JiraLogo, alt: 'Jira' },
-            { src: PostmanLogo, alt: 'Postman' },
-          ].map((logo) => (
-            <div
-              key={logo.alt}
-              className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center"
-            >
-              <img
-                src={logo.src}
-                alt={logo.alt}
-                className="w-5 h-5 object-contain"
-              />
+              <div className="relative z-10 mt-6 flex flex-wrap justify-center gap-3">
+                {[
+                  { src: MongoLogo, alt: 'MongoDB' },
+                  { src: MysqlLogo, alt: 'MySQL' },
+                  { src: OracleLogo, alt: 'Oracle DB' },
+                ].map((logo) => (
+                  <div
+                    key={logo.alt}
+                    className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center"
+                  >
+                    <img
+                      src={logo.src}
+                      alt={logo.alt}
+                      className="w-5 h-5 object-contain"
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
-          ))}
+
+            {/* TOOLS */}
+            <div className="group relative flex flex-col items-center justify-between p-8 min-h-[340px] rounded-[50px] bg-[#0b101b]/60 border border-white/5 backdrop-blur-sm hover:bg-[#0b101b]/80 hover:border-red-500/30 transition-all duration-500 hover:-translate-y-2 overflow-hidden shadow-xl">
+              <div className="absolute inset-0 bg-gradient-to-b from-red-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+              <div className="relative z-10 w-24 h-24 mb-6 flex items-center justify-center text-red-500 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-12 filter drop-shadow-[0_0_15px_rgba(239,68,68,0.3)]">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="w-full h-full"
+                >
+                  <line x1="6" x2="6" y1="3" y2="15"></line>
+                  <circle cx="18" cy="6" r="3"></circle>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <path d="M18 9a9 9 0 0 1-9 9"></path>
+                </svg>
+              </div>
+
+              <div className="relative z-10 text-center">
+                <h3 className="text-white font-semibold text-lg tracking-wide">
+                  Tools &amp; Collaboration
+                </h3>
+                <p className="text-slate-400 text-sm font-medium mt-1">
+                  Git · GitHub · Docker · Jira · Postman
+                </p>
+              </div>
+
+              <div className="relative z-10 mt-6 flex flex-wrap justify-center gap-3">
+                {[
+                  { src: GitLogo, alt: 'Git' },
+                  { src: GithubLogo, alt: 'GitHub' },
+                  { src: DockerLogo, alt: 'Docker' },
+                  { src: JiraLogo, alt: 'Jira' },
+                  { src: PostmanLogo, alt: 'Postman' },
+                ].map((logo) => (
+                  <div
+                    key={logo.alt}
+                    className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center"
+                  >
+                    <img
+                      src={logo.src}
+                      alt={logo.alt}
+                      className="w-5 h-5 object-contain"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
+      </section>
 
 
       {/* Experience Section */}
