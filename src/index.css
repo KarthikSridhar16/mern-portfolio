@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #38bdf8;
+}
+
+/* Glass cards */
+.glass-card {
+  background: linear-gradient(
+    180deg,
+    rgba(30, 41, 59, 0.4) 0%,
+    rgba(15, 23, 42, 0.6) 100%
+  );
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.glass-card:hover {
+  border-color: rgba(34, 211, 238, 0.3);
+  transform: translateY(-5px) scale(1.01);
+  box-shadow: 0 20px 40px -10px rgba(6, 182, 212, 0.15);
+}
+
+/* Glow text */
+.text-glow {
+  text-shadow: 0 0 30px rgba(34, 211, 238, 0.3);
+}
+
+/* Spotlight hover on project cards */
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: radial-gradient(
+    600px circle at var(--x, 50%) var(--y, 0%),
+    rgba(6, 182, 212, 0.12),
+    transparent 40%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+  pointer-events: none;
+  z-index: -1;
+}
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Small tag pill for tech labels */
+.tag-pill {
+  @apply text-[10px] uppercase tracking-wider text-slate-500 px-2 py-1 rounded bg-white/5;
+}
+
+/* Skills pill shared styles */
+.skill-pill {
+  position: relative;
+  overflow: hidden;
+  @apply group flex flex-col items-center justify-center p-8 h-[340px] rounded-[50px] bg-[#0b101b]/60 border border-white/5 backdrop-blur-sm hover:bg-[#0b101b]/80 transition-all duration-500 hover:-translate-y-2 shadow-xl;
+}
+.skill-pill-gradient {
+  @apply absolute inset-0 bg-gradient-to-b to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500;
+}
+.skill-icon {
+  @apply relative z-10 w-24 h-24 mb-10 flex items-center justify-center transition-transform duration-500 filter drop-shadow-[0_0_15px_rgba(34,211,238,0.3)];
+}
+.skill-title {
+  @apply relative z-10 text-white font-semibold text-lg text-center tracking-wide;
+}
+.skill-sub {
+  @apply text-slate-400 text-sm font-medium mt-1 block;
+}
