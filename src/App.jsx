@@ -1374,7 +1374,7 @@ const App = () => {
               <span className="absolute -left-[37px] top-1 h-4 w-4 rounded-full border-2 border-slate-700 bg-[#020617] group-hover:border-cyan-500 group-hover:bg-cyan-500/20 transition-all"></span>
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between mb-2">
                 <h3 className="text-xl font-medium text-white group-hover:text-cyan-400 transition-colors">
-                  MERN / Frontend Engineer
+                  System Associate
                 </h3>
                 <span className="text-sm text-slate-500 font-mono">
                   2024 — Present
