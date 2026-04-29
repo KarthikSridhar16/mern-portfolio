@@ -1411,7 +1411,7 @@ const App = () => {
                   Infosys
                 </div>
                 <p className="text-slate-400 font-light leading-relaxed">
-                  Performed React-based UI development along with manual testing and bug tracking using Jira. Supported development by identifying and fixing UI issues to ensure smooth application functionality. Also provided application support by troubleshooting functional issues and maintaining stable, high-quality delivery of business processes.
+                  Worked on React-based UI development by supporting existing features, handling basic UI changes, and performing manual testing and bug tracking using Jira. Assisted development by identifying and fixing UI issues to ensure smooth application functionality. Also supported application by troubleshooting functional issues and maintaining stable, high-quality delivery of business processes.
                 </p>
               </div>
             </div>
