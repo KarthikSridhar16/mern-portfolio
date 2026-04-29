@@ -210,6 +210,7 @@ const App = () => {
     const clock = new THREE.Clock();
     let mouseX = 0;
     let mouseY = 0;
+    let animationId = null;
 
     let isLoading = true;
     const speedFactor = { value: 10 }; // high speed during warp
@@ -221,7 +222,7 @@ const App = () => {
     window.addEventListener('mousemove', handleMouseMove);
 
     function animate() {
-      requestAnimationFrame(animate);
+      animationId = requestAnimationFrame(animate);
       const time = clock.getElapsedTime();
 
       if (heroGroup.visible) {
@@ -549,10 +550,14 @@ const App = () => {
     };
     window.addEventListener('resize', handleResize);
 
+    // Recalculate all ScrollTrigger positions after layout settles
+    setTimeout(() => ScrollTrigger.refresh(), 200);
+
     // -------------------------
     // Cleanup
     // -------------------------
     return () => {
+      if (animationId !== null) cancelAnimationFrame(animationId);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', handleResize);
       ScrollTrigger.getAll().forEach((st) => st.kill());
@@ -566,8 +571,8 @@ const App = () => {
   }, []);
 
   return (
-    <div className="min-h-[100svh] bg-[#020617] text-slate-300">
-      <main className="relative z-10">
+    <div className="min-h-[100svh] bg-[#020617] text-slate-300 overflow-x-hidden w-full">
+      <main className="relative z-10 overflow-x-hidden w-full">
         {/* Fixed 3D Background Canvas */}
         <canvas
           id="world"
@@ -680,7 +685,7 @@ const App = () => {
 
             <h1
               id="hero-heading"
-              className="text-6xl md:text-8xl font-medium tracking-tighter text-white leading-[1]"
+              className="text-4xl sm:text-5xl md:text-8xl font-medium tracking-tighter text-white leading-[1]"
             >
               Karthik Sridhar <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 text-glow">
@@ -719,7 +724,7 @@ const App = () => {
 
           </div>
 
-          <div className="absolute bottom-10 left-0 w-full px-10 flex justify-between items-end text-slate-600 text-xs tracking-wider uppercase">
+          <div className="absolute bottom-10 left-0 right-0 w-full px-6 flex justify-between items-end text-slate-600 text-xs tracking-wider uppercase">
             <div className="hidden md:block">Based in India</div>
             <div className="flex flex-col items-center gap-2 animate-bounce opacity-50">
               <span>Scroll</span>
@@ -1417,7 +1422,7 @@ const App = () => {
         </section>
 
         {/* Contact Section */}
-        <section id="contact" className="py-32 px-6 relative">
+        <section id="contact" className="py-32 px-6 relative overflow-hidden">
           <div className="max-w-2xl mx-auto text-center relative z-10">
             <h2 className="text-5xl md:text-6xl font-medium text-white tracking-tighter mb-8">
               Let's work <br /> <span className="text-slate-600">together.</span>
@@ -1516,7 +1521,7 @@ const App = () => {
             </div>
           </div>
 
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-cyan-900/20 blur-[100px] rounded-full pointer-events-none"></div>
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[800px] h-[300px] bg-cyan-900/20 blur-[100px] rounded-full pointer-events-none overflow-hidden"></div>
         </section>
 
         <footer className="py-8 border-t border-white/5 text-center">
