@@ -1,6 +1,90 @@
 /* Tailwind via Vite plugin */
 @import "tailwindcss";
 
+/*
+ * ==================================================================
+ *  THEME SYSTEM
+ * ==================================================================
+ *  Every themable color lives in a CSS variable scoped to
+ *  :root[data-theme="dark" | "light"]. Components reference the
+ *  variables either through the semantic utility classes below
+ *  (.t-heading, .surface, .accent-*, ...) or inline var() styles.
+ *  Toggling = swapping the data-theme attribute.
+ *
+ *  Dark  = "deep space"  — navy #020617 + cyan/blue/purple accents.
+ *  Light = "warm studio" — warm stone paper + teal/emerald accents
+ *          (cool cyan looked washed out on white, so light mode
+ *          gets its own coordinated palette).
+ * ==================================================================
+ */
+
+/* Allow `dark:` Tailwind variants keyed off data-theme (edge cases) */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root[data-theme="dark"] {
+  --bg: #020617;                          /* page background        */
+  --bg-soft: #0b101b;                     /* raised solid surfaces  */
+  --heading: #ffffff;                     /* headings               */
+  --text: #cbd5e1;                        /* body text              */
+  --muted: #94a3b8;                       /* secondary text         */
+  --faint: #64748b;                       /* tertiary / labels      */
+  --border: rgba(255, 255, 255, 0.08);    /* hairline borders       */
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --surface: rgba(255, 255, 255, 0.05);   /* subtle fills (chips)   */
+  --surface-hover: rgba(255, 255, 255, 0.1);
+  --card-solid: rgba(11, 16, 27, 0.6);    /* skill card bodies      */
+  --nav-bg: rgba(2, 6, 23, 0.7);          /* navbar glass           */
+  --accent: #22d3ee;                      /* primary accent         */
+  --accent-strong: #06b6d4;
+  --glow: rgba(34, 211, 238, 0.4);        /* text / box glows       */
+  --grid-line: rgba(148, 163, 184, 0.07); /* blueprint grid         */
+  --grad: linear-gradient(90deg, #67e8f9, #60a5fa, #c084fc); /* headline gradient */
+  --btn-grad: linear-gradient(90deg, #06b6d4, #3b82f6);      /* filled CTA buttons */
+  --ring-grad: linear-gradient(135deg, rgba(34, 211, 238, 0.7), rgba(59, 130, 246, 0.4), rgba(168, 85, 247, 0.7)); /* photo frame */
+  --aurora1: rgba(34, 211, 238, 0.14);    /* drifting orb primary   */
+  --aurora2: rgba(168, 85, 247, 0.11);    /* drifting orb secondary */
+  --glass-from: rgba(30, 41, 59, 0.4);    /* .glass-card gradient   */
+  --glass-to: rgba(15, 23, 42, 0.6);
+  --spotlight: rgba(6, 182, 212, 0.12);   /* cursor spotlight tint  */
+  --scroll-thumb: #1e293b;
+  --btn-contrast-bg: #ffffff;             /* "inverted" CTA button  */
+  --btn-contrast-text: #000000;
+  --img-overlay: rgba(15, 23, 42, 1);     /* project image fade     */
+}
+
+:root[data-theme="light"] {
+  --bg: #f4f2ed;
+  --bg-soft: #ffffff;
+  --heading: #1c1917;
+  --text: #44403c;
+  --muted: #78716c;
+  --faint: #a8a29e;
+  --border: rgba(28, 25, 23, 0.09);
+  --border-strong: rgba(28, 25, 23, 0.2);
+  --surface: rgba(28, 25, 23, 0.045);
+  --surface-hover: rgba(28, 25, 23, 0.09);
+  --card-solid: rgba(255, 255, 255, 0.82);
+  --nav-bg: rgba(244, 242, 237, 0.82);
+  --accent: #0d9488;
+  --accent-strong: #0f766e;
+  --glow: rgba(13, 148, 136, 0.25);
+  --grid-line: rgba(28, 25, 23, 0.055);
+  --grad: linear-gradient(90deg, #115e59, #0d9488, #0369a1);
+  --btn-grad: linear-gradient(90deg, #0d9488, #059669);
+  --ring-grad: linear-gradient(135deg, rgba(13, 148, 136, 0.75), rgba(5, 150, 105, 0.4), rgba(217, 119, 6, 0.65));
+  --aurora1: rgba(13, 148, 136, 0.16);
+  --aurora2: rgba(217, 119, 6, 0.1);
+  --glass-from: rgba(255, 255, 255, 0.85);
+  --glass-to: rgba(250, 250, 249, 0.92);
+  --spotlight: rgba(13, 148, 136, 0.08);
+  --scroll-thumb: #d6d3d1;
+  --btn-contrast-bg: #1c1917;
+  --btn-contrast-text: #fafaf9;
+  --img-overlay: rgba(250, 250, 249, 1);
+}
+
+/* ========= Base ========= */
+
 html,
 body,
 #root {
@@ -8,10 +92,8 @@ body,
   min-height: 100%;
   margin: 0;
   padding: 0;
-  background-color: #020617; /* same as Tailwind bg-[#020617] */
+  background-color: var(--bg);
 }
-
-/* ========= Global styles ========= */
 
 @font-face {
   font-family: 'Inter';
@@ -21,43 +103,121 @@ body,
   font-display: swap;
 }
 
-
 body {
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont,
                "Segoe UI", Roboto, Ubuntu, Cantarell,
                "Helvetica Neue", sans-serif;
+  color: var(--text);
+  transition: background-color 0.5s ease, color 0.5s ease;
 }
 
+/* Semantic color helpers — keep JSX readable, theme via vars */
+.t-heading { color: var(--heading); }
+.t-body    { color: var(--text); }
+.t-muted   { color: var(--muted); }
+.t-faint   { color: var(--faint); }
+.t-accent  { color: var(--accent); }
+.b-soft    { border-color: var(--border); }
+.surface   { background-color: var(--surface); }
+
+/* Accent helpers — resolve to cyan (dark) / teal (light) */
+.accent-dot { background-color: var(--accent); }
+.accent-chip {
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.accent-check {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.hover-accent { transition: color 0.3s ease; }
+.hover-accent:hover { color: var(--accent); }
+.hover-accent-border { transition: border-color 0.3s ease; }
+.hover-accent-border:hover {
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+}
+.group-hover-accent { transition: color 0.3s ease; }
+.group:hover .group-hover-accent { color: var(--accent); }
+
+/* Filled gradient CTA (Download CV, logo tile, ...) */
+.btn-grad {
+  background-image: var(--btn-grad);
+  box-shadow: 0 10px 30px -10px var(--glow);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.btn-grad:hover { box-shadow: 0 12px 40px -8px var(--glow); }
+
+/* Photo frame gradient ring */
+.ring-grad { background-image: var(--ring-grad); }
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #020617; }
-::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ========= Components ========= */
 
 /* Glass card */
 .glass-card {
-  background: linear-gradient(
-    180deg,
-    rgba(30, 41, 59, 0.4) 0%,
-    rgba(15, 23, 42, 0.6) 100%
-  );
+  background: linear-gradient(180deg, var(--glass-from) 0%, var(--glass-to) 100%);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 .glass-card:hover {
-  border-color: rgba(34, 211, 238, 0.3);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
   transform: translateY(-5px) scale(1.01);
-  box-shadow: 0 20px 40px -10px rgba(6, 182, 212, 0.15);
+  box-shadow: 0 20px 40px -10px var(--glow);
 }
 
 /* Glow text */
-.text-glow {
-  text-shadow: 0 0 30px rgba(34, 211, 238, 0.4);
+.text-glow { text-shadow: 0 0 30px var(--glow); }
+
+/* Gradient headline text (theme-aware) */
+.text-gradient {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-/* Spotlight hover */
+/* Tech badge pills (used on project + experience cards) */
+.badge-tech {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  transition: all 0.3s ease;
+}
+.badge-tech:hover {
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  color: var(--accent);
+}
+
+/* Experience timeline node + role hover (theme-aware) */
+.exp-node {
+  border: 2px solid var(--border-strong);
+  background-color: var(--bg);
+  transition: all 0.3s ease;
+}
+.experience-item:hover .exp-node {
+  border-color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.exp-node-current {
+  border-color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 30%, transparent);
+  box-shadow: 0 0 12px var(--glow);
+}
+.exp-role { transition: color 0.3s ease; }
+.experience-item:hover .exp-role { color: var(--accent); }
+
+/* Spotlight hover (cursor-following radial glow) */
 .spotlight-card {
   position: relative;
   overflow: hidden;
@@ -68,24 +228,86 @@ body {
   inset: 0;
   background: radial-gradient(
     600px circle at var(--x, 0) var(--y, 0),
-    rgba(6, 182, 212, 0.12),
+    var(--spotlight),
     transparent 40%
   );
   opacity: 0;
   transition: opacity 0.25s ease-out;
   pointer-events: none;
+  z-index: 1;
 }
-.spotlight-card:hover::before {
-  opacity: 1;
-}
+.spotlight-card:hover::before { opacity: 1; }
 
 /* Loader numeric style */
-.loader-text {
-  font-variant-numeric: tabular-nums;
-}
+.loader-text { font-variant-numeric: tabular-nums; }
 
 /* Cockpit vignette overlay */
 .vignette {
-  background: radial-gradient(circle, transparent 40%, #020617 120%);
+  background: radial-gradient(circle, transparent 40%, var(--bg) 120%);
   pointer-events: none;
 }
+
+/* ========= Background decorations ========= */
+
+/* Subtle blueprint grid (hero + projects backgrounds) */
+.bg-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 60px 60px;
+  /* fade the grid out toward the edges */
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 75%);
+}
+
+/* Aurora blobs — slow drifting gradient orbs.
+   Color comes from inline style: var(--aurora1) / var(--aurora2). */
+@keyframes aurora-drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(40px, -30px) scale(1.1); }
+  66%  { transform: translate(-30px, 25px) scale(0.95); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+.aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(100px);
+  pointer-events: none;
+  animation: aurora-drift 14s ease-in-out infinite;
+}
+
+/* Floating decorative dots (projects background) */
+@keyframes float-dot {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50%      { transform: translateY(-18px); opacity: 1; }
+}
+.float-dot {
+  position: absolute;
+  border-radius: 9999px;
+  background: var(--accent);
+  pointer-events: none;
+  animation: float-dot 6s ease-in-out infinite;
+}
+
+/* ========= Hero effects ========= */
+
+/* Typewriter caret blink */
+@keyframes caret-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.typewriter-caret {
+  display: inline-block;
+  width: 3px;
+  margin-left: 4px;
+  background: var(--accent);
+  animation: caret-blink 0.9s step-end infinite;
+}
+
+/* Letter spans for the staggered name reveal */
+.hero-letter {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* ========= Scroll-reveal initial states =========
+   .gs-reveal elements are hidden by GSAP at runtime; this initial
+   rule only prevents a flash before JS runs. */
+.gs-reveal { opacity: 0; }
